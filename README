@@ -40,3 +40,123 @@ pip install rdkit-pypi scikit-learn matplotlib pandas numpy tqdm
 # Optional for clustering
 pip install hdbscan
 
+python tsne_chemspace_with_clustering.py \
+  --in molecules.smi \
+  --outdir results \
+  --fp morgan --fp-bits 2048 --fp-radius 2 \
+  --pca 50 \
+  --perplexity 30 --learning-rate 200 --n-iter 1000 \
+  --cluster kmeans --k 50 \
+  --title "Chemical space (Morgan, r=2)" \
+  --save-png --dpi 300 --save-csv
+
+Input format
+
+Default: first column is SMILES.
+
+Supports plain .smi, whitespace-delimited, CSV, or TSV files.
+
+Use --smiles-col to specify a different column index (0-based).
+
+Options
+Fingerprints
+
+--fp {morgan,rdkit,atompair}
+Type of fingerprint (default: morgan).
+
+--fp-bits INT
+Number of fingerprint bits (default: 2048).
+
+--fp-radius INT
+Morgan fingerprint radius (default: 2).
+
+PCA + t-SNE
+
+--pca INT
+PCA components before t-SNE (default: 50, set 0 to disable).
+
+--perplexity FLOAT
+t-SNE perplexity (default: 30).
+
+--learning-rate FLOAT
+t-SNE learning rate (default: 200).
+
+--n-iter INT
+Number of t-SNE iterations (default: 1000).
+
+--random-state INT
+Random seed (default: 0).
+
+Clustering
+
+--cluster {none,kmeans,hdbscan}
+Clustering method (default: none).
+
+--k INT
+Number of clusters for K-Means (default: 50).
+
+--hdbscan-min-cluster-size INT
+Minimum cluster size for HDBSCAN (default: 25).
+
+Plot styling
+
+--title STRING
+Plot title.
+
+--figsize W H
+Figure size in inches (default: 8 6).
+
+--marker
+Marker type (e.g., o, x, .).
+
+--markersize FLOAT
+Marker size (default: 14).
+
+--alpha FLOAT
+Point transparency (default: 0.9).
+
+--edgewidth FLOAT
+Marker edge width (default: 0.4).
+
+--edgecolor COLOR
+Marker edge color (default: black).
+
+--cmap STRING
+Colormap (default: tab20).
+
+--legend
+Show cluster legend.
+
+Bold properties
+
+--fontsize INT
+Axis label font size (default: 12).
+
+--title-size INT
+Title font size (default: 14).
+
+--tick-size INT
+Tick font size (default: 11).
+
+--axis-linewidth FLOAT
+Axis line width (default: 1.8).
+
+--tick-width FLOAT
+Tick line width (default: 1.8).
+
+Output
+
+--outdir DIR
+Output directory (required).
+
+--save-png
+Save PNG image.
+
+--save-svg
+Save SVG image.
+
+--dpi INT
+DPI for PNG (default: 300).
+
+--save-csv
+Save CSV with embedding + cluster labels.
