@@ -1,1 +1,42 @@
+# t-SNE Chemical Space Mapping with Clustering
+
+This repository provides a Python script to map chemical space from **SMILES strings** using **t-SNE dimensionality reduction** combined with **clustering** (K-Means or HDBSCAN). The output includes both **embedding plots** (publication-style with bold axes and labels) and **CSV files** with coordinates and cluster assignments.
+
+---
+
+## Features
+
+- Input: `.smi`, `.txt`, or `.csv` file with **SMILES** (first column by default).
+- Fingerprint options:
+  - **Morgan fingerprints** (default)
+  - **RDKit fingerprints**
+  - **AtomPair fingerprints**
+- Dimensionality reduction:
+  - **PCA** pre-reduction (optional)
+  - **t-SNE** 2D embedding
+- Clustering options:
+  - None
+  - **K-Means** with fixed number of clusters
+  - **HDBSCAN** (labels noise points as `-1`)
+- Bold, publication-ready plotting:
+  - Tunable font sizes, linewidths, markers, colormaps
+  - Save as **PNG** and/or **SVG**
+- Outputs:
+  - CSV with `SMILES`, `t-SNE coordinates`, and cluster labels
+  - Plot images of the chemical space
+
+---
+
+## Installation
+
+Clone this repository and install dependencies:
+
+```bash
+git clone https://github.com/yourusername/tsne-chemspace.git
+cd tsne-chemspace
+conda create -n chemspace python=3.9 -y
+conda activate chemspace
+pip install rdkit-pypi scikit-learn matplotlib pandas numpy tqdm
+# Optional for clustering
+pip install hdbscan
 
